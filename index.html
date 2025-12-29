@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
+    <title>Class_Calculator</title>
+    <style>
+        @font-face {
+            font-family: "digi";
+            src: url(./fonts/DS-DIGI.TTF);
+        }
+        .container{
+            width: 450px;
+            height: 630px;
+            box-shadow: 0px 0px 3px #333;
+            display: flex;
+            flex-direction: column;
+            
+            align-items: center;
+            margin: 50px auto;
+        }
+        .btnBox{
+            display: grid;
+            grid-template-columns: repeat( 4 , 100px);
+            grid-template-rows: repeat(5,  80px );
+            gap: 10px;
+            
+        }
+        #ex{
+            width: 418px;
+            height:60px;
+            /* border: 1px solid #777; */
+            /* border-radius: 3px; */
+            line-height: 60px;
+            padding-right: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            text-align: right;
+            color: #777;
+            font-family: "digi";
+            font-size: 20px;
+            background-color: #ddd;
+        }
+        #display{
+            width: 418px;
+            height: 80px;
+            margin: 10px 0;
+            padding-right:10px ;
+            text-align: right;
+            /* border: 1px solid #777; */
+            /* border-radius: 3px; */
+            font-size: 50px;
+            font-family: "digi";
+            background-color: #ddd;
+            line-height: 80px;
+            border-radius: 5px;
+        }
+        button{
+            font-size: 30px;
+            border-radius: 5px;
+            border: 1px solid #777;
+        }
+        #eq{
+            background-color: rgb(52, 86, 180);
+            color: white;
+            border: none;
+        }
+        #clr{
+            background-color: red;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div id="ex"></div>
+        <div id="display">0</div>
+        <div class="btnBox">
+            
+        </div>
+        
+    </div>
+    <script>
+        class Calc {
+            constructor() {
+                this.s = "";// 계산식 들어가는 변수
+                this.rel = 0;
+            }
+            get ss(){
+                return this.s;
+            }
+            get result(){
+                return this.rel;
+            }
+            add(v){
+                this.s += v;
+                return this.s;
+            }
+            back(){
+                this.s = this.s.slice(0, -1);
+                return this.s;
+            }
+            clr(){
+                this.s = "";
+                this.rel = 0;
+                return this.rel;
+            }
+            run(){
+                if(!this.s){
+                    this.rel = 0;
+                    return this.rel;
+                }
+                try{
+                this.rel = eval(this.s);
+                }catch(e){
+                    this.rel = "계산식 Error";
+                }
+                return this.rel;
+            }
+            per() {
+                if (this.s === "") {
+                    this.rel = 0;
+                    this.s = "0";
+                    return this.rel;
+                }
+                while (/[+\-*/.]$/.test(this.s)) {
+                    this.s = this.s.slice(0, -1);
+                }
+
+                try {
+                    let val = eval(this.s);
+                    if (typeof val === 'number' && !isNaN(val)) {
+                        this.rel = val / 100;
+                        this.s = this.rel.toString();
+                    } else {
+                        this.rel = "계산식 Error";
+                        this.s = "";
+                    }
+                } catch {
+                    this.rel = "계산식 Error";
+                    this.s = "";
+                }
+                return this.rel;
+            }
+            sq(){
+                if (this.s === "") {
+                    this.rel = 0;
+                    this.s = "0";
+                    return this.rel;
+                }
+                while (/[+\-*/.]$/.test(this.s)) {
+                    this.s = this.s.slice(0, -1);
+                }
+
+                try {
+                    let val = eval(this.s);
+                    if (typeof val === 'number' && !isNaN(val)) {
+                        this.rel = val * val;
+                        this.s = this.rel.toString();
+                    } else {
+                        this.rel = "계산식 Error";
+                        this.s = "";
+                    }
+                } catch {
+                    this.rel = "계산식 Error";
+                    this.s = "";
+                }
+                return this.rel;
+            }
+
+        }
+        const btnBox = document.querySelector(".btnBox")
+
+        const btns = [
+            { type :'op per', label:"%", value: "/"},
+            { type :'op sq', label:"x²", value: "**2"},
+            { type :'clr', label:"C", value: ""},
+            { type :'bk', label:"←", value: ""},
+
+            { type: 'num', label: '7', value: '7' },
+            { type: 'num', label: '8', value: '8' },
+            { type: 'num', label: '9', value: '9' },
+            { type: 'op', label: '+', value: '+' },
+
+            { type: 'num', label: '6', value: '6' },
+            { type: 'num', label: '5', value: '5' },
+            { type: 'num', label: '4', value: '4' },
+            { type: 'op', label: '-', value: '-' },
+            
+            { type: 'num', label: '3', value: '3' },
+            { type: 'num', label: '2', value: '2' },
+            { type: 'num', label: '1', value: '1' },
+            { type: 'op', label: '*', value: '*' },
+            
+            { type: 'num', label: '0', value: '0' },
+            { type: 'op', label: '.', value: '.' },
+            { type: 'eq', label: '=', value: '=' },
+            { type: 'op', label: '÷', value: '/' }
+        ]
+
+        btns.forEach((btn) => {
+            const button = document.createElement("button");
+
+            button.textContent = btn.label;
+
+            if (btn.type === "eq" || btn.type === "clr" || btn.type === "bk") {
+                button.id = btn.type;
+            } else {
+                
+                button.className = btn.type;
+                if (btn.value !== "") {
+                    button.setAttribute("data-value", btn.value);
+                }
+            }
+
+            btnBox.appendChild(button);
+        });
+
+
+        let calc = new Calc();
+        let ex = document.getElementById("ex")
+        let display = document.getElementById("display")
+
+        let equal = false;
+
+        function render(){//display rendering
+            ex.textContent = calc.ss;
+            if(typeof calc.result === "number"){
+            display.textContent = calc.result.toLocaleString();
+            } else{
+                display.textContent = calc.result;
+            }
+        }
+        document.querySelectorAll(".num, .op").forEach((item)=>{
+            item.addEventListener("click",()=>{
+                if (equal){
+                    calc.clr();
+                    equal = false;
+                }
+                calc.add(item.getAttribute("data-value"))
+                render();
+            })
+        });
+        document.getElementById("eq").addEventListener("click",()=>{
+            calc.run()
+            equal = true
+            render()
+        })
+
+        document.getElementById("bk").addEventListener("click",()=>{
+            calc.back()
+            render()
+        })
+        document.getElementById("clr").addEventListener("click", ()=>{
+            calc.clr()
+            render()
+        })
+        document.querySelector('.per').addEventListener("click",()=>{
+            calc.per()
+            equal = true
+            render()
+        })
+        document.querySelector(".sq").addEventListener("click", ()=>{
+            calc.sq()
+            equal = true
+            render()
+        })
+    </script>
+</body>
+</html>
